@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
+import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -24,8 +25,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", inter.variable)}>
       <body className={`${bricolage.variable} antialiased`}>
+        <ClerkProvider appearance={{variables:{colorPrimary: '#fe5933'}}}>
         <Navbar/>
         {children}
+        </ClerkProvider>
         </body>
     </html>
   );
